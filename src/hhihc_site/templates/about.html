@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_goal_icons.html" import goal_icon %}
 {% block content %}
 <h1>About High Hopes In-Home Care</h1>
 <p class="lede">Founded on person-centered care: empowering independence
@@ -26,16 +27,20 @@ and individuality, and fostering connections with family and community.</p>
     project via <a href="https://www.pexels.com/photo/mother-hugging-her-daughter-7403019/">Pexels</a>.</figcaption>
   </figure>
 </div>
-<h2>Mission statement</h2>
-<p>{{ mission }}</p>
+<section class="mission-panel" aria-labelledby="mission-heading">
+  <h2 id="mission-heading">Mission statement</h2>
+  <p>{{ mission }}</p>
+</section>
 <h2>Program goals</h2>
 <div class="cards">
   {% for name, text in values %}
-  <article class="card"><h3>{{ name }}</h3><p>{{ text }}</p></article>
+  <article class="card">{{ goal_icon(loop.index0) }}<h3>{{ name }}</h3><p>{{ text }}</p></article>
   {% endfor %}
 </div>
 <h2>Service philosophy</h2>
-{% for paragraph in philosophy %}<p>{{ paragraph }}</p>{% endfor %}
+<div class="philosophy-grid">
+  {% for paragraph in philosophy %}<p>{{ paragraph }}</p>{% endfor %}
+</div>
 <h2>Leadership</h2>
 <ul>
   {% for person in leadership %}

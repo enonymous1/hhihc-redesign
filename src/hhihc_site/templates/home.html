@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_goal_icons.html" import goal_icon %}
 {% block content %}
 <section class="hero">
   <div class="hero-copy">
@@ -53,7 +54,7 @@
       '<svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 6V3.5M5.6 8.6 4 7M18.4 8.6 20 7"/><path d="M2.5 21h19"/></svg>'
     ] %}
     {% for name, text in values %}
-    <article class="card">{{ goal_icons[loop.index0] | safe }}<h3>{{ name }}</h3><p>{{ text }}</p></article>
+    <article class="card">{{ goal_icon(loop.index0) }}<h3>{{ name }}</h3><p>{{ text }}</p></article>
     {% endfor %}
   </div>
 </section>

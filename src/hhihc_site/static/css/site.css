@@ -64,7 +64,11 @@ body {
 }
 
 .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
-main.wrap { padding-top: 1.5rem; padding-bottom: 3rem; }
+main.wrap { padding-top: 1.5rem; padding-bottom: 3rem; width: 100%; }
+/* Sticky footer: short pages keep the footer at the viewport bottom. */
+body { display: flex; flex-direction: column; min-height: 100dvh; }
+main.wrap { flex: 1 0 auto; }
+.site-footer { flex-shrink: 0; }
 
 a { color: var(--accent); text-underline-offset: 0.15em; }
 a:hover { text-decoration-thickness: 0.14em; }
@@ -291,3 +295,19 @@ figure figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem;
   stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
 }
 .card-link:hover .card-icon, .card-link:focus-within .card-icon { color: var(--accent); }
+
+.mission-panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 0.35rem solid var(--accent); border-radius: 0.75rem;
+  padding: 1.2rem 1.4rem; margin-top: 2.2rem;
+}
+.mission-panel h2 { margin-top: 0; }
+.mission-panel p { font-size: 1.12rem; margin-bottom: 0; }
+.philosophy-grid {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+.philosophy-grid p {
+  margin: 0; padding-left: 1rem;
+  border-left: 0.2rem solid var(--brand-blue);
+}

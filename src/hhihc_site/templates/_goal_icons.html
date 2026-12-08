@@ -1,0 +1,9 @@
+{# Program-goal icons, shared by Home and About. Decorative only. #}
+{% macro goal_icon(index) %}
+{% set icons = [
+  '<svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
+  '<svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="10" r="2.4"/><circle cx="19" cy="10" r="2.4"/><path d="M6.5 19.5c.5-2.8 2.7-4.2 5.5-4.2s5 1.4 5.5 4.2M2.8 17.5c.4-1.9 1.6-3 3.4-3.3M21.2 17.5c-.4-1.9-1.6-3-3.4-3.3"/></svg>',
+  '<svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 6V3.5M5.6 8.6 4 7M18.4 8.6 20 7"/><path d="M2.5 21h19"/></svg>'
+] %}
+{{ icons[index] | safe }}
+{% endmacro %}
