@@ -49,6 +49,11 @@ GROUPS = [
                 "be updated to match the canonical listing?",
             ),
             ("hours", "Public office hours, if any should be published?"),
+            (
+                "texting",
+                "Can the published number actually receive texts? The demo "
+                "says 'call or text' because the current site does.",
+            ),
         ],
     },
     {
@@ -141,6 +146,16 @@ GROUPS = [
                 "Who maintains the site after launch, and how often do job postings change?",
             ),
             (
+                "social-profiles",
+                "Social profiles (Facebook, LinkedIn, Indeed company page): "
+                "which exist, who controls them, link from the site?",
+            ),
+            (
+                "brochure-align",
+                "Brochure reprint aligned with the canonical address/phone "
+                "and any new service status?",
+            ),
+            (
                 "careers-current",
                 "Is the Behavior Technician posting still open, at the listed pay/hours?",
             ),
@@ -161,6 +176,11 @@ GROUPS = [
                 "DNS change limited to web records only, email/MX untouched: agreed and scheduled?",
             ),
             ("redirect-verify", "301 redirect map verified live for every old .php URL?"),
+            (
+                "accessibility-statement",
+                "Publish an accessibility statement with a contact for "
+                "accommodation requests?",
+            ),
             (
                 "license-decision",
                 "Code/content licence for the new site decided (see LICENSE-DECISION.md)?",
