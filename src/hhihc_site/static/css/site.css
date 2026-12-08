@@ -410,3 +410,36 @@ html { scrollbar-color: var(--muted) var(--surface); scrollbar-width: thin; }
   .checklist-tools { position: static; }
   .checklist-group { border: none; padding: 0; }
 }
+
+/* Accordion affordance (AdminLTE/Bootstrap FAQ pattern): full-row
+   summary, rotating chevron, hover state, smooth open where supported. */
+.checklist-group summary {
+  list-style: none; border-radius: 0.6rem;
+  padding-left: 0.6rem; padding-right: 0.6rem;
+  transition: background-color 0.2s ease;
+}
+.checklist-group summary::-webkit-details-marker { display: none; }
+.checklist-group summary:hover { background: var(--bg); }
+.checklist-group summary:focus-visible {
+  outline: 0.18rem solid var(--accent); outline-offset: 0.15rem;
+}
+.checklist-group summary::after {
+  content: ""; flex: none; width: 0.65rem; height: 0.65rem;
+  border-right: 0.16rem solid var(--accent);
+  border-bottom: 0.16rem solid var(--accent);
+  transform: rotate(45deg); transition: transform 0.25s ease;
+  margin-left: 0.4rem;
+}
+.checklist-group[open] summary::after { transform: rotate(225deg); }
+@supports (interpolate-size: allow-keywords) {
+  html { interpolate-size: allow-keywords; }
+  .checklist-group::details-content {
+    height: 0; overflow: hidden;
+    transition: height 0.3s ease, content-visibility 0.3s allow-discrete;
+  }
+  .checklist-group[open]::details-content { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .checklist-group summary, .checklist-group summary::after,
+  .checklist-group::details-content { transition: none; }
+}
