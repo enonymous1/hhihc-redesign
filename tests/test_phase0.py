@@ -82,3 +82,11 @@ def test_local_only_docs_are_gitignored():
     gitignore = (Path(__file__).parent.parent / ".gitignore").read_text()
     for name in ("current-site-audit.md", "phase-0.md", "launch-checklist.md", "brochure-notes.md"):
         assert f"docs/{name}" in gitignore
+
+
+def test_every_item_has_a_why():
+    from hhihc_site.phase0 import WHY
+
+    ids = {item_id for _g, item_id, _label in all_items()}
+    assert set(WHY) == ids
+    assert all(len(text) > 30 for text in WHY.values())

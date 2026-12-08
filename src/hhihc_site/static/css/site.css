@@ -443,3 +443,5 @@ html { scrollbar-color: var(--muted) var(--surface); scrollbar-width: thin; }
   .checklist-group summary, .checklist-group summary::after,
   .checklist-group::details-content { transition: none; }
 }
+
+.checklist-why { color: var(--muted); margin: 0.45rem 0 0 2.05rem; font-size: 0.95rem; }

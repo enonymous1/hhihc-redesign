@@ -41,6 +41,7 @@ the summary when you are ready to share it.</p>
         <input type="checkbox" id="done-{{ item_id }}" data-field="done">
         <label for="done-{{ item_id }}">{{ label }}</label>
       </div>
+      {% if why.get(item_id) %}<p class="checklist-why">{{ why[item_id] }}</p>{% endif %}
       <div class="checklist-fields">
         <label>
           Status

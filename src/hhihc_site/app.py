@@ -27,7 +27,7 @@ from .data import (
     SITE,
     VALUES,
 )
-from .phase0 import GROUPS
+from .phase0 import GROUPS, WHY
 
 PAGES = {
     "home": ("/", "home.html", "High Hopes In-Home Care — DD Waiver In-Home Support in Virginia"),
@@ -118,6 +118,7 @@ def create_app() -> Flask:
             referral_steps=REFERRAL_STEPS,
             jobs=JOBS,
             groups=GROUPS,
+            why=WHY,
             mission=MISSION,
             philosophy=PHILOSOPHY,
             leadership=LEADERSHIP,
