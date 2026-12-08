@@ -154,7 +154,13 @@ h3 { font-size: 1.15rem; margin: 1.2rem 0 0.4rem; }
 .eyebrow { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; font-weight: 700; color: var(--brand-blue); }
 .muted { color: var(--muted); }
 
-.hero { padding: 1.5rem 0 0.5rem; max-width: 54rem; }
+.hero {
+  padding: 1.5rem 0 0.5rem;
+  display: grid; gap: 1.5rem 2.5rem; align-items: center;
+  grid-template-columns: 1.05fr 0.95fr;
+}
+.hero h1 { margin-top: 0.3rem; }
+@media (max-width: 52rem) { .hero { grid-template-columns: 1fr; } }
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.2rem 0; }
 .btn {
   display: inline-block; padding: 0.65rem 1.1rem; border-radius: 999px;
@@ -216,8 +222,44 @@ address { font-style: normal; }
   .header-row { justify-content: flex-start; }
 }
 
+
+/* Motion: restrained, and fully off under prefers-reduced-motion
+   (override below). Reveal hiding is added by JS only, so no-JS and
+   reduced-motion visitors always see complete content. */
+body, .card, .site-header, .site-nav, .btn, .theme-menu {
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease;
+}
+.btn { transition: background-color 0.2s ease, color 0.2s ease,
+  border-color 0.2s ease, transform 0.15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.card { transition: transform 0.2s ease, box-shadow 0.2s ease,
+  background-color 0.25s ease, border-color 0.25s ease; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 0.6rem 1.4rem rgb(0 0 0 / 0.14); }
+.theme-menu { animation: menu-in 0.15s ease; transform-origin: top right; }
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.hero-photo img, .side-photo img { transition: transform 0.4s ease; }
+figure { overflow: visible; }
+.reveal { opacity: 0; transform: translateY(14px); }
+.reveal.revealed {
+  opacity: 1; transform: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.split {
+  display: grid; gap: 1rem 2.5rem; align-items: start;
+  grid-template-columns: 1.4fr 1fr;
+}
+.split .side-photo { order: 2; margin: 0; max-width: none; }
+@media (max-width: 52rem) { .split { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .card:hover, .btn:hover { transform: none !important; }
 }
 
 @media print {

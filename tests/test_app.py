@@ -134,3 +134,14 @@ def test_about_uses_org_wording_and_named_leadership(client):
     assert "Program Director" in html
     # Direct email is not published without his OK (Phase 0).
     assert "mo@hhihc.org" not in html
+
+
+def test_motion_is_reduced_motion_safe(client):
+    css = client.get("/static/css/site.css").get_data(as_text=True)
+    assert "prefers-reduced-motion: reduce" in css
+    assert ".reveal { opacity: 1 !important" in css
+    js = client.get("/static/js/reveal.js").get_data(as_text=True)
+    assert "prefers-reduced-motion" in js
+    assert "fetch(" not in js and "XMLHttpRequest" not in js
+    home = client.get("/").get_data(as_text=True)
+    assert 'class="hero-copy"' in home
