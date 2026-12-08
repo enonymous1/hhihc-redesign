@@ -24,7 +24,26 @@ there is no web form, on purpose.</p>
     <p><a href="https://www.google.com/maps/search/?api=1&amp;query=1701+Fall+Hill+Ave+Suite+102+Fredericksburg+VA+22401" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
   </article>
 </div>
-<p class="flag-note">{{ site.nap_flag }} The redesign links out to Maps
-instead of embedding a third-party map frame, so no map cookies load
-before a visitor chooses to open it.</p>
+<section aria-labelledby="map-heading">
+  <h2 id="map-heading">Map</h2>
+  <div class="map-facade" id="map-facade">
+    <p>1701 Fall Hill Ave, Suite 102, Fredericksburg, VA 22401
+    (as listed on the current site).</p>
+    <p><button type="button" class="btn" id="load-map">Load Google Map</button></p>
+    <p class="muted">The map loads from Google only when you click, so
+    no Google cookies load before you choose to see it.</p>
+  </div>
+</section>
+<p class="flag-note">{{ site.nap_flag }}</p>
+<script>
+document.getElementById("load-map").addEventListener("click", function () {
+  var frame = document.createElement("iframe");
+  frame.src = "https://www.google.com/maps?q=1701+Fall+Hill+Ave+Suite+102+Fredericksburg+VA+22401&output=embed";
+  frame.title = "Google Map: 1701 Fall Hill Ave, Suite 102, Fredericksburg, VA 22401";
+  frame.loading = "lazy";
+  frame.referrerPolicy = "no-referrer-when-downgrade";
+  frame.className = "map-frame";
+  document.getElementById("map-facade").replaceChildren(frame);
+});
+</script>
 {% endblock %}

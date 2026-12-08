@@ -445,3 +445,12 @@ html { scrollbar-color: var(--muted) var(--surface); scrollbar-width: thin; }
 }
 
 .checklist-why { color: var(--muted); margin: 0.45rem 0 0 2.05rem; font-size: 0.95rem; }
+
+.map-facade {
+  border: 1px solid var(--border); border-radius: 0.9rem;
+  background: var(--surface); padding: 1.2rem 1.4rem; text-align: center;
+}
+.map-frame {
+  width: 100%; height: 24rem; border: 0; border-radius: 0.9rem;
+  display: block;
+}
