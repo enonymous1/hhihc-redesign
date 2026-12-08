@@ -8,9 +8,9 @@
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
   <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}" type="image/png">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
-  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/reveal.js') }}" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css', v=asset_v) }}">
+  <script src="{{ url_for('static', filename='js/theme.js', v=asset_v) }}"></script>
+  <script src="{{ url_for('static', filename='js/reveal.js', v=asset_v) }}" defer></script>
   <script type="application/ld+json">{{ schema_json | safe }}</script>
 </head>
 <body>

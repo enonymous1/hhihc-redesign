@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from datetime import date
+from pathlib import Path
 
 from flask import Flask, Response, abort, render_template, url_for
 
@@ -95,6 +96,11 @@ def create_app() -> Flask:
             "site": SITE,
             "nav": NAV,
             "version": __version__,
+            # Cache-buster: changes whenever the stylesheet does, so a
+            # browser never pairs new HTML with stale CSS/JS.
+            "asset_v": int(
+                (Path(__file__).parent / "static/css/site.css").stat().st_mtime
+            ),
             "year": date.today().year,
             "schema_json": _schema(),
         }

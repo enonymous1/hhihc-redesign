@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hhihc-redesign"
-version = "0.1.0"
+version = "0.1.1"
 description = "Unofficial Phase 1 front-of-house redesign concept for High Hopes In-Home Care (hhihc.org): Flask + Jinja2, frozen to static for a GitHub Pages demo."
 readme = "README.md"
 requires-python = ">=3.11"
