@@ -8,10 +8,6 @@
   under the Family &amp; Individual Supports (FIS) and Community Living (CL)
   waivers — personalized support at home and in the community, tailored
   to each individual's needs, strengths, and interests.</p>
-  <p class="cta-row">
-    <a class="btn btn-primary" href="{{ url_for('families') }}">Start here: for families</a>
-    <a class="btn" href="{{ site.phone_href }}">Call {{ site.phone_display }}</a>
-  </p>
   </div>
   <figure class="hero-photo">
     <img src="{{ url_for('static', filename='img/hero-therapy.jpg') }}"
@@ -23,19 +19,23 @@
 </section>
 
 <section aria-labelledby="paths-heading">
-  <h2 id="paths-heading">Start where you are</h2>
+  <h2 id="paths-heading">Start here</h2>
+  <p>Choose the path that fits you:</p>
   <div class="cards">
     <article class="card card-link">
+      <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="M12 17.2s-2.6-1.7-2.6-3.4c0-.9.7-1.6 1.5-1.6.5 0 .9.2 1.1.6.2-.4.6-.6 1.1-.6.8 0 1.5.7 1.5 1.6 0 1.7-2.6 3.4-2.6 3.4z"/></svg>
       <h3><a href="{{ url_for('families') }}">For families <span aria-hidden="true">→</span></a></h3>
       <p>What supportive in-home services look like day to day, who
       qualifies, and how to get started.</p>
     </article>
     <article class="card card-link">
+      <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="4.5" width="12" height="16" rx="1.5"/><path d="M9.5 4.5V3h5v1.5"/><path d="m9 12 2 2 4-4.5"/><path d="M9 18h6"/></svg>
       <h3><a href="{{ url_for('coordinators') }}">For support coordinators <span aria-hidden="true">→</span></a></h3>
       <p>Eligibility checklist and the referral steps, in plain
       language.</p>
     </article>
     <article class="card card-link">
+      <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 6.2a3 3 0 0 1 0 5.6M17.8 15.3c1.5.6 2.4 1.9 2.8 4.2"/></svg>
       <h3><a href="{{ url_for('careers') }}">Join our team <span aria-hidden="true">→</span></a></h3>
       <p>Direct-support roles helping people thrive in their own homes
       and communities.</p>
@@ -47,8 +47,13 @@
 <section aria-labelledby="values-heading">
   <h2 id="values-heading">Program goals</h2>
   <div class="cards">
+    {% set goal_icons = [
+      '<svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
+      '<svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="10" r="2.4"/><circle cx="19" cy="10" r="2.4"/><path d="M6.5 19.5c.5-2.8 2.7-4.2 5.5-4.2s5 1.4 5.5 4.2M2.8 17.5c.4-1.9 1.6-3 3.4-3.3M21.2 17.5c-.4-1.9-1.6-3-3.4-3.3"/></svg>',
+      '<svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 6V3.5M5.6 8.6 4 7M18.4 8.6 20 7"/><path d="M2.5 21h19"/></svg>'
+    ] %}
     {% for name, text in values %}
-    <article class="card"><h3>{{ name }}</h3><p>{{ text }}</p></article>
+    <article class="card">{{ goal_icons[loop.index0] | safe }}<h3>{{ name }}</h3><p>{{ text }}</p></article>
     {% endfor %}
   </div>
 </section>
