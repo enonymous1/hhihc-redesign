@@ -3,25 +3,36 @@
 <h1>Services</h1>
 <p class="lede">One active service today, described accurately. Upcoming
 services are labelled honestly, with no link pretending they are live.</p>
-<figure class="hero-photo">
-  <img src="{{ url_for('static', filename='img/reading-together.jpg') }}"
-       alt="A support worker in a yellow cardigan reading a book with an older man"
-       width="1200" height="800" loading="lazy">
-  <figcaption>Stock photo, not High Hopes clients. Photo by Kampus
-  Production via <a href="https://www.pexels.com/photo/a-woman-in-yellow-cardigan-talking-to-the-man-while-reading-a-book-7551618/" target="_blank" rel="noopener noreferrer">Pexels</a>.</figcaption>
-</figure>
-<article class="card card-wide">
-  <p class="eyebrow">Now accepting referrals</p>
-  <h2>{{ service.name }}</h2>
-  <p>{{ service.summary }}</p>
-  <p><a href="{{ url_for('service_detail') }}">Eligibility and what support includes</a></p>
-</article>
+<div class="split">
+  <article class="card card-link service-active">
+    <p class="eyebrow">Now accepting referrals</p>
+    <h2><a href="{{ url_for('service_detail') }}">{{ service.name }}
+    <span aria-hidden="true">→</span></a></h2>
+    <p>{{ service.summary }}</p>
+    <p class="muted">Eligibility and what support includes, in plain
+    language.</p>
+  </article>
+  <figure class="side-photo">
+    <img src="{{ url_for('static', filename='img/reading-together.jpg') }}"
+         alt="A support worker in a yellow cardigan reading a book with an older man"
+         width="1200" height="800" loading="lazy">
+    <figcaption>Stock photo, not High Hopes clients. Photo by Kampus
+    Production via <a href="https://www.pexels.com/photo/a-woman-in-yellow-cardigan-talking-to-the-man-while-reading-a-book-7551618/" target="_blank" rel="noopener noreferrer">Pexels</a>.</figcaption>
+  </figure>
+</div>
 <h2>Upcoming services</h2>
+{% set soon_icons = [
+  '<svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 8h7"/></svg>',
+  '<svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="M9.5 19v-5h5v5"/></svg>',
+  '<svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M17 6l2.5 2.5M14.5 8.5 17 11"/></svg>'
+] %}
 <div class="cards">
   {% for item in coming_soon %}
   <article class="card">
+    {{ soon_icons[loop.index0] | safe }}
     <h3>{{ item.name }}</h3>
-    <p><strong>Coming soon.</strong> {{ item.status }}</p>
+    <p><span class="soon-badge">Coming soon</span></p>
+    <p>{{ item.status }}</p>
   </article>
   {% endfor %}
 </div>
