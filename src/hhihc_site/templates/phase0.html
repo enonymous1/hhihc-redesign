@@ -16,6 +16,13 @@ the summary when you are ready to share it.</p>
     <button type="button" class="btn" id="print-checklist">Print</button>
     <button type="button" class="btn btn-danger" id="reset-checklist">Reset all</button>
   </p>
+  <p class="checklist-filter-row">
+    <label for="checklist-filter">Filter items</label>
+    <input type="search" id="checklist-filter"
+           placeholder="e.g. phone, licence, Google">
+    <button type="button" class="btn" id="expand-all">Expand all</button>
+    <button type="button" class="btn" id="collapse-all">Collapse all</button>
+  </p>
   <p id="tool-status" role="status" aria-live="polite"></p>
   <noscript><p class="flag-note">This checklist needs JavaScript to save
   answers in your browser. The questions themselves are listed below and
@@ -23,8 +30,9 @@ the summary when you are ready to share it.</p>
 </section>
 
 {% for group in groups %}
-<section class="checklist-group" aria-labelledby="group-{{ group.id }}">
-  <h2 id="group-{{ group.id }}">{{ group.title }}</h2>
+<details class="checklist-group" data-group="{{ group.id }}"{% if loop.first %} open{% endif %}>
+  <summary><h2 id="group-{{ group.id }}">{{ group.title }}</h2>
+  <span class="group-count" data-group-count="{{ group.id }}"></span></summary>
   <p class="muted">{{ group.intro }}</p>
   <ul class="checklist">
     {% for item_id, label in group["items"] %}
@@ -53,7 +61,7 @@ the summary when you are ready to share it.</p>
     </li>
     {% endfor %}
   </ul>
-</section>
+</details>
 {% endfor %}
 
 <p class="flag-note">Exit gate: written answers, or an explicit

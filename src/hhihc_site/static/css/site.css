@@ -383,3 +383,30 @@ html { scrollbar-color: var(--muted) var(--surface); scrollbar-width: thin; }
 }
 .job-detail-grid h3 { margin-top: 0; }
 .job-detail-grid ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+
+/* Phase 0: collapsible groups + sticky tools, so 50 items scan fast. */
+.checklist-tools { position: sticky; top: 8.5rem; z-index: 40; }
+@media (max-width: 40rem) { .checklist-tools { top: 9.5rem; } }
+.checklist-group {
+  border: 1px solid var(--border); border-radius: 0.9rem;
+  padding: 0.4rem 1.2rem 1rem; margin-top: 1rem; background: var(--surface);
+}
+.checklist-group summary {
+  cursor: pointer; display: flex; align-items: baseline; gap: 0.8rem;
+  padding: 0.7rem 0 0.2rem; list-style-position: outside;
+}
+.checklist-group summary h2 { margin: 0; font-size: 1.35rem; }
+.group-count { color: var(--muted); font-weight: 700; margin-left: auto; }
+.checklist-filter-row {
+  display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;
+}
+.checklist-filter-row label { font-weight: 700; }
+.checklist-filter-row input[type="search"] {
+  font: inherit; flex: 1 1 12rem; padding: 0.45rem 0.7rem;
+  border-radius: 0.5rem; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text);
+}
+@media print {
+  .checklist-tools { position: static; }
+  .checklist-group { border: none; padding: 0; }
+}

@@ -50,6 +50,12 @@
     }).length;
     progressText.textContent = done + " of " + items.length + " items done";
     progressBar.style.width = items.length ? (done / items.length) * 100 + "%" : "0";
+    document.querySelectorAll("[data-group-count]").forEach(function (el) {
+      var group = el.closest("details");
+      var groupItems = group.querySelectorAll(".checklist-item");
+      var groupDone = group.querySelectorAll('[data-field="done"]:checked').length;
+      el.textContent = groupDone + " / " + groupItems.length;
+    });
     items.forEach(function (item) {
       var entry = state[item.getAttribute("data-item")];
       item.classList.toggle("is-done", Boolean(entry && entry.done));
@@ -139,3 +145,34 @@
     announce("Checklist reset.");
   });
 })();
+
+  // Filter + expand/collapse (view only; never changes saved answers).
+  var filterInput = document.getElementById("checklist-filter");
+  if (filterInput) {
+    filterInput.addEventListener("input", function () {
+      var q = filterInput.value.trim().toLowerCase();
+      document.querySelectorAll("details.checklist-group").forEach(function (group) {
+        var visible = 0;
+        group.querySelectorAll(".checklist-item").forEach(function (item) {
+          var show = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+          item.hidden = !show;
+          if (show) visible += 1;
+        });
+        group.hidden = visible === 0;
+        if (q && visible) group.open = true;
+      });
+    });
+  }
+  [["expand-all", true], ["collapse-all", false]].forEach(function (pair) {
+    var btn = document.getElementById(pair[0]);
+    if (btn) btn.addEventListener("click", function () {
+      document.querySelectorAll("details.checklist-group").forEach(function (g) {
+        g.open = pair[1];
+      });
+    });
+  });
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details.checklist-group").forEach(function (g) {
+      g.open = true;
+    });
+  });
