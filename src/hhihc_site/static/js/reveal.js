@@ -5,7 +5,7 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var pending = [];
   document
-    .querySelectorAll("main section, main .card, main figure, main h2")
+    .querySelectorAll("main section, main .card, main figure, main h2:not(summary h2)")
     .forEach(function (el) {
       // Only hide what starts below the fold; above-fold never flashes.
       if (el.getBoundingClientRect().top > window.innerHeight * 0.9) {

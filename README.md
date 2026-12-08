@@ -13,7 +13,7 @@ database, no login, no forms, no analytics, no cookies.
 > an unofficial-demo banner and `noindex`; robots.txt disallows
 > everything; nothing collects health or referral information. Content
 > is paraphrased from the public site and needs client approval before
-> any launch. See `LICENSE-DECISION.md` — the licence is deliberately
+> any launch. See `LICENSE-DECISION.md` — the license is deliberately
 > undecided.
 
 ## What's here
@@ -23,7 +23,7 @@ database, no login, no forms, no analytics, no cookies.
   and referral steps (`/coordinators/`), and job applicants
   (`/careers/`, postings are data in `src/hhihc_site/data.py`).
 - **Honest services:** one active service described accurately; the
-  three coming-soon services labelled as such, with no loop-back links
+  three coming-soon services labeled as such, with no loop-back links
   and no licensing claim.
 - **Interactive Phase 0 checklist** at `/phase-0/`: 50 discovery items
   in 7 groups, checkbox + status + notes per item, progress,
@@ -48,7 +48,7 @@ database, no login, no forms, no analytics, no cookies.
   reverse-image-matched to free Pexels originals and are credited
   in-page as stock (not clients). The live site's other photos are
   paid stock or unidentified and are deliberately not reused pending
-  licence receipts (Phase 0).
+  license receipts (Phase 0).
 - **Old URLs preserved:** redirect stubs for every old `.php` URL in the
   demo; production 301 map in `docs/redirects.md`.
 - **Address/phone flagged, not silently picked:** the site lists

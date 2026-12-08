@@ -139,8 +139,8 @@ GROUPS = [
             ("brand-assets", "Logo files, brand colors, and fonts available?"),
             ("photography", "Real team/office photography usable with consent?"),
             (
-                "photo-licences",
-                "Licence/consent records for the brochure/website stock "
+                "photo-licenses",
+                "License/consent records for the brochure/website stock "
                 "photos, or designer source files? Print use does not "
                 "automatically transfer to a new website.",
             ),
@@ -204,7 +204,7 @@ GROUPS = [
             ),
             (
                 "license-decision",
-                "Code/content licence for the new site decided (see LICENSE-DECISION.md)?",
+                "Code/content license for the new site decided (see LICENSE-DECISION.md)?",
             ),
         ],
     },

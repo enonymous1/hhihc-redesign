@@ -53,7 +53,7 @@ PAGES = {
 DESCRIPTIONS = {
     "home": "Personalized DD waiver (FIS/CL) supportive in-home services in Virginia.",
     "about": "Person-centered DD waiver in-home support: mission, values, and approach.",
-    "services": "DD Waiver Supportive In-Home Services, plus honestly-labelled upcoming services.",
+    "services": "DD Waiver Supportive In-Home Services, plus honestly-labeled upcoming services.",
     "service_detail": "Eligibility and focus areas for Supportive In-Home Services (FIS/CL).",
     "families": "What in-home support looks like for individuals and families, and how to start.",
     "coordinators": "Eligibility checklist and referral steps for DD support coordinators.",

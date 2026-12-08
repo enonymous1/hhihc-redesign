@@ -33,4 +33,4 @@
   git-ignored working note, out of the public repo.
 - CI: split validate/build/deploy Pages workflow, grouped-monthly
   Dependabot, `docs/workflows.md` with Actions-used table.
-- Licence deliberately undecided; see `LICENSE-DECISION.md`.
+- License deliberately undecided; see `LICENSE-DECISION.md`.
