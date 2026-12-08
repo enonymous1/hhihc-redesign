@@ -76,16 +76,6 @@
         <p>{{ site.tagline }}</p>
         <p class="muted">Unofficial concept demo v{{ version }}. Not the live website.</p>
       </div>
-      <nav aria-label="Footer">
-        <h2 class="footer-heading">Pages</h2>
-        <ul class="plain-list">
-          {% for key, label, _path in nav %}
-          <li><a href="{{ url_for(key) }}">{{ label }}</a></li>
-          {% endfor %}
-          <li><a href="{{ url_for('privacy') }}">Privacy</a></li>
-          <li><a href="{{ url_for('phase0') }}">Phase 0 checklist (working tool)</a></li>
-        </ul>
-      </nav>
       <div>
         <h2 class="footer-heading">Contact, as listed on the current site</h2>
         <address>
@@ -106,7 +96,10 @@
       </div>
     </div>
     <div class="wrap footer-base">
-      <p>© {{ year }} {{ site.name }}. Concept demo; content needs client approval before launch.</p>
+      <p>© {{ year }} {{ site.name }}. Concept demo; content needs client
+      approval before launch. ·
+      <a href="{{ url_for('privacy') }}">Privacy</a> ·
+      <a href="{{ url_for('phase0') }}">Phase 0 checklist</a></p>
     </div>
   </footer>
   {% block scripts %}{% endblock %}
