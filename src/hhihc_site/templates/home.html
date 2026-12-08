@@ -8,9 +8,8 @@
   under the Family &amp; Individual Supports (FIS) and Community Living (CL)
   waivers — personalized support at home and in the community.</p>
   <p class="cta-row">
-    <a class="btn btn-primary" href="{{ url_for('families') }}">For families</a>
-    <a class="btn" href="{{ url_for('coordinators') }}">Referral steps for coordinators</a>
-    <a class="btn" href="{{ url_for('careers') }}">Join our team</a>
+    <a class="btn btn-primary" href="{{ url_for('families') }}">Start here: for families</a>
+    <a class="btn" href="{{ site.phone_href }}">Call {{ site.phone_display }}</a>
   </p>
   </div>
   <figure class="hero-photo">
@@ -25,20 +24,20 @@
 <section aria-labelledby="paths-heading">
   <h2 id="paths-heading">Start where you are</h2>
   <div class="cards">
-    <article class="card">
-      <h3>Services</h3>
-      <p>{{ service.summary }}</p>
-      <p><a href="{{ url_for('services') }}">See services and eligibility</a></p>
+    <article class="card card-link">
+      <h3><a href="{{ url_for('families') }}">For families <span aria-hidden="true">→</span></a></h3>
+      <p>What supportive in-home services look like day to day, who
+      qualifies, and how to get started.</p>
     </article>
-    <article class="card">
-      <h3>Join our team</h3>
-      <p>Direct-support roles helping people thrive in their own homes and communities.</p>
-      <p><a href="{{ url_for('careers') }}">See open roles</a></p>
+    <article class="card card-link">
+      <h3><a href="{{ url_for('coordinators') }}">For support coordinators <span aria-hidden="true">→</span></a></h3>
+      <p>Eligibility checklist and the referral steps, in plain
+      language.</p>
     </article>
-    <article class="card">
-      <h3>Referrals</h3>
-      <p>Support coordinators: eligibility checklist and the referral steps, in plain language.</p>
-      <p><a href="{{ url_for('coordinators') }}">How referrals work</a></p>
+    <article class="card card-link">
+      <h3><a href="{{ url_for('careers') }}">Join our team <span aria-hidden="true">→</span></a></h3>
+      <p>Direct-support roles helping people thrive in their own homes
+      and communities.</p>
     </article>
   </div>
 </section>
