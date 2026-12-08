@@ -199,8 +199,7 @@ GROUPS = [
             ),
             (
                 "accessibility-statement",
-                "Publish an accessibility statement with a contact for "
-                "accommodation requests?",
+                "Publish an accessibility statement with a contact for accommodation requests?",
             ),
             (
                 "license-decision",
@@ -215,57 +214,199 @@ def all_items() -> list[tuple[str, str, str]]:
     """(group_id, item_id, label) for every checklist item."""
     return [(group["id"], item_id, label) for group in GROUPS for item_id, label in group["items"]]
 
+
 # Why each question matters, shown under the item so the discovery
 # conversation can explain itself without a separate briefing doc.
 WHY = {
-    "workspace-admin": "Email, Drive, and account recovery all hang off this; without it, nothing else can be secured or handed over.",
-    "domain-admin": "DNS changes at launch (and renewals before expiry in 2027) need this account; a lapsed domain takes email down with it.",
-    "hosting": "Determines how the new site deploys, what the old template costs, and whether redirects/HTTPS are even configurable.",
-    "vendor": "Avoids stepping on an existing contract and reveals who built the current site and holds its assets.",
-    "analytics-access": "A GA4 tag already runs on every page; if nobody owns it, traffic history is being collected for someone unknown.",
-    "gbp": "Google Business Profile drives local search and Maps; an unclaimed or wrong listing misdirects families and referrals.",
-    "workspace-plan": "Right-sizing saves money every month; a naming convention keeps staff email professional and predictable.",
-    "google-voice": "If 4125 is Google Voice, texting, voicemail transcription, and call routing are already available to configure.",
-    "canonical-address": "Site, brochure, SCC, NPPES, and directories currently disagree; families and coordinators need one true address.",
-    "canonical-phone": "Two numbers in public records means missed referrals; the card and site support 4125, NPPES says 4115.",
-    "listings-align": "Consistent listings are a local-SEO and trust signal; mismatches look like a different or defunct business.",
-    "hours": "Publishing hours sets expectations for calls and visits; wrong or missing hours create friction at first contact.",
-    "texting": "The site invites texts; if the number cannot receive them, families text into a void and assume no one cares.",
-    "therapeutic-status": "Publishing an unlicensed service as available risks regulatory trouble and disappointed referrals.",
-    "sponsored-status": "Residential services carry heavier licensing; status decides whether this is marketing or a liability.",
-    "independent-status": "Same licensing question; the current site describes it as DBHDS-licensed, which must be verified before repeating.",
-    "publishable-timeline": "A safe timeline builds a waitlist; a guessed one creates promises the org may not keep.",
-    "eligibility-wording": "Eligibility copy decides who self-selects in or out; client-approved wording prevents wrong referrals.",
-    "service-area": "Directory lists a huge area; publishing only staffed localities avoids referrals that cannot be served.",
-    "languages": "Families search in their language; Farsi support, if real, is a differentiator worth publishing accurately.",
-    "referral-flow": "The site must mirror the real process, or coordinators will work around it and referrals stall.",
-    "form-policy": "Referral data is health-adjacent; a form is a compliance decision, not a design preference.",
-    "submission-home": "Where data lands, who sees it, and retention decide whether a form is safe to offer at all.",
-    "hipaa": "Existing intake systems or BAA limits may dictate integration instead of building anything new.",
-    "response-time": "A promised response time coordinators can rely on is a competitive advantage; an unkept one is worse than none.",
-    "scheduling": "Mandated systems stay; discretionary ones are where a staff tool could actually help.",
-    "timekeeping": "EVV is typically mandated for Medicaid services; knowing the system prevents duplicate entry.",
-    "mileage": "Mileage is reimbursement money; the current process shows where staff lose time or dollars.",
-    "training-records": "Credential expiry is a compliance risk; where records live decides if reminders can be automated.",
-    "client-docs": "Client records are the highest-risk data; they never move without a compliance-led decision.",
-    "classroom": "If training already runs in Google Classroom, build around it instead of replacing it.",
-    "brand-assets": "Source logo/font files keep print and web consistent; the demo currently reuses the live-site logo.",
+    "workspace-admin": (
+        "Email, Drive, and account recovery all hang off this; without it, "
+        "nothing else can be secured or handed over."
+    ),
+    "domain-admin": (
+        "DNS changes at launch (and renewals before expiry in 2027) need this "
+        "account; a lapsed domain takes email down with it."
+    ),
+    "hosting": (
+        "Determines how the new site deploys, what the old template costs, and "
+        "whether redirects/HTTPS are even configurable."
+    ),
+    "vendor": (
+        "Avoids stepping on an existing contract and reveals who built the "
+        "current site and holds its assets."
+    ),
+    "analytics-access": (
+        "A GA4 tag already runs on every page; if nobody owns it, traffic history "
+        "is being collected for someone unknown."
+    ),
+    "gbp": (
+        "Google Business Profile drives local search and Maps; an unclaimed or "
+        "wrong listing misdirects families and referrals."
+    ),
+    "workspace-plan": (
+        "Right-sizing saves money every month; a naming convention keeps staff "
+        "email professional and predictable."
+    ),
+    "google-voice": (
+        "If 4125 is Google Voice, texting, voicemail transcription, and call "
+        "routing are already available to configure."
+    ),
+    "canonical-address": (
+        "Site, brochure, SCC, NPPES, and directories currently disagree; families "
+        "and coordinators need one true address."
+    ),
+    "canonical-phone": (
+        "Two numbers in public records means missed referrals; the card and site "
+        "support 4125, NPPES says 4115."
+    ),
+    "listings-align": (
+        "Consistent listings are a local-SEO and trust signal; mismatches look "
+        "like a different or defunct business."
+    ),
+    "hours": (
+        "Publishing hours sets expectations for calls and visits; wrong or "
+        "missing hours create friction at first contact."
+    ),
+    "texting": (
+        "The site invites texts; if the number cannot receive them, families text "
+        "into a void and assume no one cares."
+    ),
+    "therapeutic-status": (
+        "Publishing an unlicensed service as available risks regulatory trouble "
+        "and disappointed referrals."
+    ),
+    "sponsored-status": (
+        "Residential services carry heavier licensing; status decides whether "
+        "this is marketing or a liability."
+    ),
+    "independent-status": (
+        "Same licensing question; the current site describes it as DBHDS- "
+        "licensed, which must be verified before repeating."
+    ),
+    "publishable-timeline": (
+        "A safe timeline builds a waitlist; a guessed one creates promises the "
+        "org may not keep."
+    ),
+    "eligibility-wording": (
+        "Eligibility copy decides who self-selects in or out; client-approved "
+        "wording prevents wrong referrals."
+    ),
+    "service-area": (
+        "Directory lists a huge area; publishing only staffed localities avoids "
+        "referrals that cannot be served."
+    ),
+    "languages": (
+        "Families search in their language; Farsi support, if real, is a "
+        "differentiator worth publishing accurately."
+    ),
+    "referral-flow": (
+        "The site must mirror the real process, or coordinators will work around "
+        "it and referrals stall."
+    ),
+    "form-policy": (
+        "Referral data is health-adjacent; a form is a compliance decision, not a "
+        "design preference."
+    ),
+    "submission-home": (
+        "Where data lands, who sees it, and retention decide whether a form is "
+        "safe to offer at all."
+    ),
+    "hipaa": (
+        "Existing intake systems or BAA limits may dictate integration instead of "
+        "building anything new."
+    ),
+    "response-time": (
+        "A promised response time coordinators can rely on is a competitive "
+        "advantage; an unkept one is worse than none."
+    ),
+    "scheduling": (
+        "Mandated systems stay; discretionary ones are where a staff tool could "
+        "actually help."
+    ),
+    "timekeeping": (
+        "EVV is typically mandated for Medicaid services; knowing the system "
+        "prevents duplicate entry."
+    ),
+    "mileage": (
+        "Mileage is reimbursement money; the current process shows where staff "
+        "lose time or dollars."
+    ),
+    "training-records": (
+        "Credential expiry is a compliance risk; where records live decides if "
+        "reminders can be automated."
+    ),
+    "client-docs": (
+        "Client records are the highest-risk data; they never move without a "
+        "compliance-led decision."
+    ),
+    "classroom": (
+        "If training already runs in Google Classroom, build around it instead of "
+        "replacing it."
+    ),
+    "brand-assets": (
+        "Source logo/font files keep print and web consistent; the demo currently "
+        "reuses the live-site logo."
+    ),
     "photography": "Real team photos build trust stock cannot; consent protects staff and clients.",
-    "photo-licenses": "Most current photos are paid stock or unidentified; receipts or replacements avoid infringement claims.",
-    "publish-leadership": "Named leadership builds credibility; direct email needs the person's explicit OK first.",
-    "leadership": "Who is public-facing, with consent, shapes the About page and press/referral trust.",
-    "testimonials": "Consented stories persuade families; invented or unconsented ones are a legal and ethical risk.",
-    "social-profiles": "Profiles people find first must be controlled and current, or they undermine the new site.",
-    "brochure-align": "Print and web disagreeing on address/phone confuses exactly the people holding the pamphlet.",
+    "photo-licenses": (
+        "Most current photos are paid stock or unidentified; receipts or "
+        "replacements avoid infringement claims."
+    ),
+    "publish-leadership": (
+        "Named leadership builds credibility; direct email needs the person's "
+        "explicit OK first."
+    ),
+    "leadership": (
+        "Who is public-facing, with consent, shapes the About page and "
+        "press/referral trust."
+    ),
+    "testimonials": (
+        "Consented stories persuade families; invented or unconsented ones are a "
+        "legal and ethical risk."
+    ),
+    "social-profiles": (
+        "Profiles people find first must be controlled and current, or they "
+        "undermine the new site."
+    ),
+    "brochure-align": (
+        "Print and web disagreeing on address/phone confuses exactly the people "
+        "holding the pamphlet."
+    ),
     "approver": "One named approver prevents launch delays and conflicting edits.",
-    "maintainer": "A site nobody maintains goes stale like the current one; posting cadence sets the update process.",
-    "careers-current": "Stale pay/hours in a posting wastes applicants' time and creates offer disputes.",
-    "analytics-decision": "Measure what matters (referrals, applications) without collecting more than needed.",
-    "cookie-decision": "No analytics may mean no banner; fewer interruptions and simpler compliance.",
+    "maintainer": (
+        "A site nobody maintains goes stale like the current one; posting cadence "
+        "sets the update process."
+    ),
+    "careers-current": (
+        "Stale pay/hours in a posting wastes applicants' time and creates offer "
+        "disputes."
+    ),
+    "analytics-decision": (
+        "Measure what matters (referrals, applications) without collecting more "
+        "than needed."
+    ),
+    "cookie-decision": (
+        "No analytics may mean no banner; fewer interruptions and simpler "
+        "compliance."
+    ),
     "dns-plan": "Web records only, MX untouched: the launch must never break email.",
-    "redirect-verify": "Old .php links live in directories and bookmarks; 301s preserve that traffic and SEO.",
-    "seo-targets": "Services + hiring searches in Fredericksburg/Culpeper are where families and applicants actually look.",
-    "collateral": "Pamphlets where referrals originate beat pamphlets in a drawer; mail-out can target ZIPs.",
-    "accessibility-statement": "Signals welcome to disabled visitors and gives accommodation requests a clear path.",
-    "license-decision": "Who owns the code/content decides future vendor freedom; decide before launch, not after.",
+    "redirect-verify": (
+        "Old .php links live in directories and bookmarks; 301s preserve that "
+        "traffic and SEO."
+    ),
+    "seo-targets": (
+        "Services + hiring searches in Fredericksburg/Culpeper are where families "
+        "and applicants actually look."
+    ),
+    "collateral": (
+        "Pamphlets where referrals originate beat pamphlets in a drawer; mail-out "
+        "can target ZIPs."
+    ),
+    "accessibility-statement": (
+        "Signals welcome to disabled visitors and gives accommodation requests a "
+        "clear path."
+    ),
+    "license-decision": (
+        "Who owns the code/content decides future vendor freedom; decide before "
+        "launch, not after."
+    ),
 }
