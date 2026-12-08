@@ -1,0 +1,112 @@
+import re
+
+import pytest
+
+from hhihc_site.app import PAGES, create_app
+from hhihc_site.data import REDIRECTS
+
+
+@pytest.fixture(scope="module")
+def client():
+    app = create_app()
+    app.config.update(TESTING=True)
+    return app.test_client()
+
+
+def get(client, path):
+    response = client.get(path)
+    assert response.status_code == 200, path
+    return response.get_data(as_text=True)
+
+
+@pytest.mark.parametrize("path", [p for p, _t, _title in PAGES.values()])
+def test_every_page_is_demo_noindex(client, path):
+    html = get(client, path)
+    assert "Unofficial redesign concept demo" in html
+    assert 'name="robots" content="noindex, nofollow"' in html
+    assert "Athenity" not in html
+    assert "Barelin" not in html
+
+
+@pytest.mark.parametrize("path", [p for p, _t, _title in PAGES.values()])
+def test_accessibility_skeleton(client, path):
+    html = get(client, path)
+    assert '<html lang="en"' in html
+    assert 'class="skip-link" href="#main"' in html
+    assert '<main id="main"' in html
+    assert html.count("<h1") == 1
+    # Heading levels never skip: h1 -> h2 -> h3 at most one step down.
+    levels = [int(n) for n in re.findall(r"<h([1-6])[\s>]", html)]
+    for prev, cur in zip(levels, levels[1:], strict=False):
+        assert cur <= prev + 1, (path, levels)
+    # No placeholder links, no health-data form anywhere.
+    assert 'href="#"' not in html
+    assert "<form" not in html
+
+
+def test_titles_unique_and_described(client):
+    titles = set()
+    for path, _t, _title in PAGES.values():
+        html = get(client, path)
+        title = re.search(r"<title>(.*?)</title>", html).group(1)
+        assert title not in titles
+        titles.add(title)
+        assert 'name="description"' in html
+        assert "In-Hom Services" not in title  # current site's typo stays fixed
+
+
+def test_theme_picker_present_auto_default(client):
+    html = get(client, "/")
+    for mode in ("light", "dark", "auto"):
+        assert f'data-theme-option="{mode}"' in html
+    assert 'data-theme-option="auto" aria-pressed="true"' in html
+
+
+def test_coming_soon_honest_no_loopback(client):
+    html = get(client, "/services/")
+    for name in (
+        "Therapeutic Consultation",
+        "Sponsored Residential",
+        "Independent Living Supports",
+    ):
+        assert name in html
+    assert "Coming soon" in html
+    assert "Licensing status and timeline to be confirmed" in html
+    # Footer must not link coming-soon services to the active service page.
+    assert html.count("/services/supportive-in-home/") <= 2
+
+
+def test_nap_flagged_not_silent(client):
+    for path in ("/", "/contact/", "/coordinators/"):
+        html = get(client, path)
+        assert "Confirm the canonical listing in Phase 0" in html
+
+
+def test_no_intake_form_or_third_party_embeds(client):
+    for path, _t, _title in PAGES.values():
+        html = get(client, path)
+        assert "<iframe" not in html
+        assert "googletagmanager" not in html
+        assert "123movies" not in html
+        assert "embedgooglemap" not in html
+
+
+@pytest.mark.parametrize("old,new", sorted(REDIRECTS.items()))
+def test_redirect_stubs(client, old, new):
+    html = get(client, old)
+    assert 'http-equiv="refresh"' in html
+    assert new in html
+
+
+def test_sitemap_and_robots(client):
+    sitemap = get(client, "/sitemap.xml")
+    assert "https://www.hhihc.org/coordinators/" in sitemap
+    assert "/phase-0/" not in sitemap
+    robots = get(client, "/robots.txt")
+    assert "Disallow: /" in robots
+
+
+def test_404(client):
+    response = client.get("/no-such-page/")
+    assert response.status_code == 404
+    assert "Page not found" in response.get_data(as_text=True)

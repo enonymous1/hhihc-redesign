@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow"><a href="{{ url_for('services') }}">Services</a></p>
+<h1>{{ service.name }}</h1>
+<p class="lede">{{ service.summary }}</p>
+<p>Every person has power over their own life. Some of us need support to
+exercise that power, and we deserve to be heard and supported. Individuals
+are treated with respect and kindness, with family and system involvement
+welcomed at the table.</p>
+<p>In-home support services are regulated by Virginia law. The service
+takes place in the individual's home and typically supplements the primary
+supports already in place, ensuring health, safety, and welfare.</p>
+<h2>Eligibility</h2>
+<ul>
+  {% for item in service.eligibility %}<li>{{ item }}</li>{% endfor %}
+</ul>
+<h2>What support can include</h2>
+<ul>
+  {% for item in service.focuses %}<li>{{ item }}</li>{% endfor %}
+</ul>
+<h2>Next step</h2>
+<p>Families: <a href="{{ url_for('families') }}">what to expect and how to start</a>.
+Support coordinators: <a href="{{ url_for('coordinators') }}">referral steps</a>.
+Or call or text <a href="{{ site.phone_href }}">{{ site.phone_display }}</a>.</p>
+{% endblock %}

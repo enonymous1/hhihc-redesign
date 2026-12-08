@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Privacy</h1>
+<p class="lede">Privacy note for this unofficial redesign concept demo.</p>
+<h2>This demo</h2>
+<p>This demo site collects nothing. It has no forms, no analytics, no
+cookies, and no tracking. The Phase 0 checklist stores answers only in
+your own browser (localStorage); nothing leaves your device unless you
+copy or download the summary yourself. Theme choice is also stored
+locally in your browser.</p>
+<h2>Before any production launch</h2>
+<p>A production privacy policy must describe the real site's actual data
+practices: analytics and consent, email handling, retention, and who can
+access what. The current site's generic policy, and its template title,
+are not carried over. Referral and health details must never be collected
+through a generic web form without a deliberate intake decision
+(Phase 0) covering where submissions go, access, retention, and whether
+a HIPAA-appropriate vendor is required.</p>
+<h2>Contact</h2>
+<p>Questions about the live organization's privacy practices belong to
+High Hopes In-Home Care directly:
+<a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+{% endblock %}

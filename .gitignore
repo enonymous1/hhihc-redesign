@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+# Frozen Pages output is built in CI, not committed.
+site/
+# Local-only working notes: current-site audit, discovery summary, and
+# launch checklist stay in the maintainer's copy, out of the public repo.
+docs/current-site-audit.md
+docs/phase-0.md
+docs/launch-checklist.md

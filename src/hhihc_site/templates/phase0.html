@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Phase 0 discovery checklist</h1>
+<p class="lede">A working tool for the redesign discovery conversation.
+Check items off, set a status, and add notes. Answers are stored only in
+this browser (localStorage) — nothing is sent anywhere. Copy or download
+the summary when you are ready to share it.</p>
+
+<section class="checklist-tools" aria-labelledby="progress-heading">
+  <h2 id="progress-heading">Progress</h2>
+  <p id="progress-text" role="status">0 of 0 items done</p>
+  <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+  <p class="cta-row">
+    <button type="button" class="btn" id="copy-summary">Copy summary</button>
+    <button type="button" class="btn" id="download-summary">Download summary (.md)</button>
+    <button type="button" class="btn" id="print-checklist">Print</button>
+    <button type="button" class="btn btn-danger" id="reset-checklist">Reset all</button>
+  </p>
+  <p id="tool-status" role="status" aria-live="polite"></p>
+  <noscript><p class="flag-note">This checklist needs JavaScript to save
+  answers in your browser. The questions themselves are listed below and
+  on this page.</p></noscript>
+</section>
+
+{% for group in groups %}
+<section class="checklist-group" aria-labelledby="group-{{ group.id }}">
+  <h2 id="group-{{ group.id }}">{{ group.title }}</h2>
+  <p class="muted">{{ group.intro }}</p>
+  <ul class="checklist">
+    {% for item_id, label in group["items"] %}
+    <li class="checklist-item" data-item="{{ item_id }}">
+      <div class="checklist-main">
+        <input type="checkbox" id="done-{{ item_id }}" data-field="done">
+        <label for="done-{{ item_id }}">{{ label }}</label>
+      </div>
+      <div class="checklist-fields">
+        <label>
+          Status
+          <select id="status-{{ item_id }}" data-field="status">
+            <option value="open">Open</option>
+            <option value="in-progress">In progress</option>
+            <option value="answered">Answered</option>
+            <option value="unknown-proceed">Unknown — proceed anyway</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </label>
+        <label class="notes-label">
+          Notes / answer
+          <textarea id="notes-{{ item_id }}" data-field="notes" rows="2"
+            placeholder="Answer, owner, or where the evidence lives"></textarea>
+        </label>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<p class="flag-note">Exit gate: written answers, or an explicit
+"unknown, proceed anyway", for admin access, canonical address/phone,
+service status, and intake policy.</p>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/checklist.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Careers</h1>
+<p class="lede">Join the High Hopes team and help people transform their
+lives at home and in their communities.</p>
+{% for job in jobs %}
+<article class="card card-wide">
+  <h2>{{ job.title }}</h2>
+  <p>{{ job.summary }}</p>
+  <dl class="job-facts">
+    <div><dt>Type</dt><dd>{{ job.type }}</dd></div>
+    <div><dt>Pay</dt><dd>{{ job.pay }}</dd></div>
+    <div><dt>Hours</dt><dd>{{ job.hours }}</dd></div>
+    <div><dt>Location</dt><dd>{{ job.location }}</dd></div>
+  </dl>
+  <h3>Duties</h3>
+  <ul>{% for item in job.duties %}<li>{{ item }}</li>{% endfor %}</ul>
+  <h3>Requirements</h3>
+  <ul>{% for item in job.requirements %}<li>{{ item }}</li>{% endfor %}</ul>
+  <h3>Benefits</h3>
+  <ul>{% for item in job.benefits %}<li>{{ item }}</li>{% endfor %}</ul>
+  <p><a class="btn btn-primary" href="mailto:{{ site.careers_email }}?subject=Application%3A%20{{ job.title | urlencode }}">Apply by email</a></p>
+  <p class="muted">Demo note: confirm this posting is still open, and the
+  pay and hours current, in Phase 0 before launch. Postings are data-driven:
+  editing the jobs list updates this page at build time.</p>
+</article>
+{% else %}
+<p>No open roles are listed right now. Email
+<a href="mailto:{{ site.careers_email }}">{{ site.careers_email }}</a> to
+express interest.</p>
+{% endfor %}
+{% endblock %}

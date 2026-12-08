@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Services</h1>
+<p class="lede">One active service today, described accurately. Upcoming
+services are labelled honestly, with no link pretending they are live.</p>
+<article class="card card-wide">
+  <p class="eyebrow">Now accepting referrals</p>
+  <h2>{{ service.name }}</h2>
+  <p>{{ service.summary }}</p>
+  <p><a href="{{ url_for('service_detail') }}">Eligibility and what support includes</a></p>
+</article>
+<h2>Upcoming services</h2>
+<div class="cards">
+  {% for item in coming_soon %}
+  <article class="card">
+    <h3>{{ item.name }}</h3>
+    <p><strong>Coming soon.</strong> {{ item.status }}</p>
+  </article>
+  {% endfor %}
+</div>
+<h2>Referral process</h2>
+<p>High Hopes is accepting referrals for individuals with a DD Medicaid
+waiver, FIS or CL. For how to complete and submit a referral, call or
+text <a href="{{ site.phone_href }}">{{ site.phone_display }}</a> or email
+<a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+<p><a href="{{ url_for('coordinators') }}">Eligibility checklist and referral steps</a></p>
+{% endblock %}

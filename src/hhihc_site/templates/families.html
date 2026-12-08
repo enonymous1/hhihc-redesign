@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>For families and individuals</h1>
+<p class="lede">Support at home, built around the person's own goals,
+preferences, and community.</p>
+<h2>What supportive in-home services are</h2>
+<p>{{ service.summary }} Support can include daily living skills, personal
+care, homemaking, community involvement, budgeting, healthy meals,
+shopping, medication education, social engagement, and coordination of
+transportation to meaningful places.</p>
+<h2>Who it is for</h2>
+<ul>
+  {% for item in service.eligibility %}<li>{{ item }}</li>{% endfor %}
+</ul>
+<h2>How to start</h2>
+<ol>
+  <li>Talk with your DD support coordinator about whether FIS or CL in-home support fits.</li>
+  <li>Your coordinator can refer to High Hopes; you are welcome to call us first with questions.</li>
+  <li>Call or text <a href="{{ site.phone_href }}">{{ site.phone_display }}</a>
+      or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</li>
+</ol>
+<p class="flag-note">Please do not send diagnosis or health details by
+web form or unsecured email. There is deliberately no intake form on this
+site; a phone call is the safe first step. Intake policy is a Phase 0
+decision.</p>
+{% endblock %}

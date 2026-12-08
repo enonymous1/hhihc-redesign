@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Contact</h1>
+<p class="lede">Let's get in touch. Phone and email are the fastest paths;
+there is no web form, on purpose.</p>
+<div class="cards">
+  <article class="card">
+    <h2>Call or text</h2>
+    <p><a href="{{ site.phone_href }}">{{ site.phone_display }}</a></p>
+    <p>Referrals, family questions, and general information.</p>
+  </article>
+  <article class="card">
+    <h2>Email</h2>
+    <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <p>Careers: <a href="mailto:{{ site.careers_email }}">{{ site.careers_email }}</a></p>
+    <p class="muted">Please do not send health details by email.</p>
+  </article>
+  <article class="card">
+    <h2>Office, as listed on the current site</h2>
+    <address>{% for line in site.address_lines %}{{ line }}<br>{% endfor %}</address>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=1701+Fall+Hill+Ave+Suite+102+Fredericksburg+VA+22401">Open in Google Maps</a></p>
+  </article>
+</div>
+<p class="flag-note">{{ site.nap_flag }} The redesign links out to Maps
+instead of embedding a third-party map frame, so no map cookies load
+before a visitor chooses to open it.</p>
+{% endblock %}

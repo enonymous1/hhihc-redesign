@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Virginia DD Medicaid waiver in-home support</p>
+  <h1>{{ site.hero_line }}</h1>
+  <p class="lede">High Hopes provides DD Waiver Supportive In-Home Services
+  under the Family &amp; Individual Supports (FIS) and Community Living (CL)
+  waivers — personalized support at home and in the community.</p>
+  <p class="cta-row">
+    <a class="btn btn-primary" href="{{ url_for('families') }}">For families</a>
+    <a class="btn" href="{{ url_for('coordinators') }}">Referral steps for coordinators</a>
+    <a class="btn" href="{{ url_for('careers') }}">Join our team</a>
+  </p>
+</section>
+
+<section aria-labelledby="paths-heading">
+  <h2 id="paths-heading">Start where you are</h2>
+  <div class="cards">
+    <article class="card">
+      <h3>Services</h3>
+      <p>{{ service.summary }}</p>
+      <p><a href="{{ url_for('services') }}">See services and eligibility</a></p>
+    </article>
+    <article class="card">
+      <h3>Join our team</h3>
+      <p>Direct-support roles helping people thrive in their own homes and communities.</p>
+      <p><a href="{{ url_for('careers') }}">See open roles</a></p>
+    </article>
+    <article class="card">
+      <h3>Referrals</h3>
+      <p>Support coordinators: eligibility checklist and the referral steps, in plain language.</p>
+      <p><a href="{{ url_for('coordinators') }}">How referrals work</a></p>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="welcome-heading">
+  <h2 id="welcome-heading">Welcome</h2>
+  <p>We believe everyone deserves the opportunity to thrive within their
+  community. Compassionate support, tailored to each individual's needs,
+  helps foster independence and autonomy — so the people we serve can lead
+  fulfilling lives with dignity and confidence.</p>
+</section>
+
+<section aria-labelledby="values-heading">
+  <h2 id="values-heading">Core values</h2>
+  <div class="cards">
+    {% for name, text in values %}
+    <article class="card"><h3>{{ name }}</h3><p>{{ text }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

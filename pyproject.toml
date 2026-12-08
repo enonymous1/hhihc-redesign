@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hhihc-redesign"
+version = "0.1.0"
+description = "Unofficial Phase 1 front-of-house redesign concept for High Hopes In-Home Care (hhihc.org): Flask + Jinja2, frozen to static for a GitHub Pages demo."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "frozen-flask>=1.0",
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[project.scripts]
+hhihc-site = "hhihc_site.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hhihc_site = ["templates/*.html", "static/css/*.css", "static/js/*.js", "static/img/*.svg"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
