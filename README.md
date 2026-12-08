@@ -40,6 +40,10 @@ database, no login, no forms, no analytics, no cookies.
 - **Restrained motion:** two-column hero, reveal-on-scroll, hover
   lift, theme cross-fade — all off under `prefers-reduced-motion`,
   and content is complete without JavaScript.
+- **Navigation that reads clearly:** welcome-first hero with no
+  competing buttons, "Start here" audience cards (whole-card links
+  with icons), sticky header/nav, sticky footer, themed scrollbar,
+  off-site links open in a new tab.
 - **Licensed photos only:** the three photos in the demo were
   reverse-image-matched to free Pexels originals and are credited
   in-page as stock (not clients). The live site's other photos are
@@ -57,9 +61,13 @@ Real captures of the frozen demo (desktop + mobile, dark + light):
 
 ![Home, desktop, dark](screenshots/home-desktop-dark.png)
 ![Home, desktop, light](screenshots/home-desktop-light.png)
+![About, desktop, dark](screenshots/about-desktop-dark.png)
 ![About, desktop, light](screenshots/about-desktop-light.png)
 ![Services, desktop, dark](screenshots/services-desktop-dark.png)
+![For Families, desktop, light](screenshots/families-desktop-light.png)
 ![Coordinators, desktop, light](screenshots/coordinators-desktop-light.png)
+![Careers, desktop, dark](screenshots/careers-desktop-dark.png)
+![Contact, desktop, dark](screenshots/contact-desktop-dark.png)
 ![Phase 0 checklist, desktop, dark](screenshots/phase0-desktop-dark.png)
 ![Home, mobile, dark](screenshots/home-mobile-dark.png)
 ![Home, mobile, light](screenshots/home-mobile-light.png)
