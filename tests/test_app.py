@@ -122,3 +122,15 @@ def test_404(client):
     response = client.get("/no-such-page/")
     assert response.status_code == 404
     assert "Page not found" in response.get_data(as_text=True)
+
+
+def test_about_uses_org_wording_and_named_leadership(client):
+    html = client.get("/about/").get_data(as_text=True)
+    assert "Mission statement" in html
+    assert "person-centered care" in html
+    assert "Service philosophy" in html
+    assert "power over their own life" in html
+    assert "Mohammad Malik" in html
+    assert "Program Director" in html
+    # Direct email is not published without his OK (Phase 0).
+    assert "mo@hhihc.org" not in html

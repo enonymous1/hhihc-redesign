@@ -13,7 +13,19 @@ from datetime import date
 from flask import Flask, Response, abort, render_template, url_for
 
 from . import __version__
-from .data import ACTIVE_SERVICE, COMING_SOON, JOBS, NAV, REDIRECTS, REFERRAL_STEPS, SITE, VALUES
+from .data import (
+    ACTIVE_SERVICE,
+    COMING_SOON,
+    JOBS,
+    LEADERSHIP,
+    MISSION,
+    NAV,
+    PHILOSOPHY,
+    REDIRECTS,
+    REFERRAL_STEPS,
+    SITE,
+    VALUES,
+)
 from .phase0 import GROUPS
 
 PAGES = {
@@ -100,6 +112,9 @@ def create_app() -> Flask:
             referral_steps=REFERRAL_STEPS,
             jobs=JOBS,
             groups=GROUPS,
+            mission=MISSION,
+            philosophy=PHILOSOPHY,
+            leadership=LEADERSHIP,
         )
 
     for page, (path, _template, _title) in PAGES.items():

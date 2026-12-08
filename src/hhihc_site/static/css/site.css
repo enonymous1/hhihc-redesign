@@ -1,4 +1,6 @@
 /* High Hopes redesign demo: accessible, mobile-first, Light/Dark/Auto.
+   Brand teal/blue sampled from the org's brochure/card; text shades
+   darkened/lightened from the print colours to hold AA contrast.
    Palette chosen for WCAG AA contrast in both themes:
    light text #17252b on #ffffff (15.9:1), muted #3f565f on #ffffff (7.9:1),
    accent #0b5a4a on #ffffff (8.4:1), white on accent #0b5a4a (8.4:1).
@@ -17,6 +19,7 @@
   --flag-text: #4a3800;
   --danger: #8f1d1d;
   --focus: #0b5a4a;
+  --brand-blue: #005f9e;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -32,6 +35,7 @@
     --flag-text: #ffe9a8;
     --danger: #ff9d9d;
     --focus: #7fd1b9;
+    --brand-blue: #7cc4ff;
   }
 }
 
@@ -47,6 +51,7 @@
   --flag-text: #ffe9a8;
   --danger: #ff9d9d;
   --focus: #7fd1b9;
+  --brand-blue: #7cc4ff;
 }
 
 * { box-sizing: border-box; }
@@ -146,7 +151,7 @@ h1 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); line-height: 1.15; margin: 0.4rem 
 h2 { font-size: 1.45rem; margin: 2rem 0 0.6rem; }
 h3 { font-size: 1.15rem; margin: 1.2rem 0 0.4rem; }
 .lede { font-size: 1.18rem; max-width: 46rem; }
-.eyebrow { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; font-weight: 700; color: var(--brand-blue); }
 .muted { color: var(--muted); }
 
 .hero { padding: 1.5rem 0 0.5rem; max-width: 54rem; }

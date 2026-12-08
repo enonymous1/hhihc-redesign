@@ -122,6 +122,17 @@ GROUPS = [
         "items": [
             ("brand-assets", "Logo files, brand colors, and fonts available?"),
             ("photography", "Real team/office photography usable with consent?"),
+            (
+                "photo-licences",
+                "Licence/consent records for the brochure/website stock "
+                "photos, or designer source files? Print use does not "
+                "automatically transfer to a new website.",
+            ),
+            (
+                "publish-leadership",
+                "Publish named leadership (e.g. Program Director) and any "
+                "direct email, with their OK? Confirm name spelling.",
+            ),
             ("leadership", "Named leadership/staff to publish, with consent?"),
             ("testimonials", "Testimonials or outcomes that may be published, with consent?"),
             ("approver", "Who approves content before launch?"),

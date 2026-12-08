@@ -80,5 +80,5 @@ def test_local_only_docs_are_gitignored():
     from pathlib import Path
 
     gitignore = (Path(__file__).parent.parent / ".gitignore").read_text()
-    for name in ("current-site-audit.md", "phase-0.md", "launch-checklist.md"):
+    for name in ("current-site-audit.md", "phase-0.md", "launch-checklist.md", "brochure-notes.md"):
         assert f"docs/{name}" in gitignore

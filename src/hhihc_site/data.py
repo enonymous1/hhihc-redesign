@@ -42,19 +42,47 @@ NAV = [
     ("contact", "Contact", "/contact/"),
 ]
 
+# Program goals, in the organization's own brochure wording.
 VALUES = [
     (
-        "Personalized activities",
-        "Activities and supports matched to each person's preferences and interests.",
+        "Personalized activities and supports",
+        "Provide activities and supports that best meet each individual's "
+        "personal preferences and interests.",
     ),
     (
-        "Community engagement",
-        "Connections to community resources and real opportunities to take part.",
+        "Community resources",
+        "Create and connect with community resources that provide various "
+        "opportunities for individuals to live meaningful lives.",
     ),
     (
-        "Empowerment",
-        "Support for individuals and their families to lead with confidence.",
+        "Support and empowerment",
+        "Make a difference for our individuals and their families through support and empowerment.",
     ),
+]
+
+MISSION = (
+    "High Hopes In-Home Care, LLC was founded under the principles of "
+    "person-centered care, empowering independence and individuality, and "
+    "supporting their connections with family and community. Our team is "
+    "built with a foundation of serving others, and our leadership "
+    "understands serving the community requires supporting our staff."
+)
+
+PHILOSOPHY = [
+    "High Hopes In-Home Care, LLC understands every person has power over "
+    "their own life. Some of us need support to exercise that power and we "
+    "deserve to be heard and supported.",
+    "Individuals under our care are treated with respect, and kindness, and "
+    "have their needs met to the best of our ability.",
+    "High Hopes In-Home Care, LLC recognizes the importance of family and "
+    "system involvement. We respect and support all at the table.",
+]
+
+# Named on the organization's business card (supplied 2026-12-07).
+# Spelling "Mohammad" per the card; the state directory says "Mohammed".
+# Publishing a direct email needs his OK: Phase 0 item.
+LEADERSHIP = [
+    {"name": "Mohammad Malik", "title": "Program Director"},
 ]
 
 ACTIVE_SERVICE = {
