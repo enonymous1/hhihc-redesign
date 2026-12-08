@@ -145,3 +145,11 @@ def test_motion_is_reduced_motion_safe(client):
     assert "fetch(" not in js and "XMLHttpRequest" not in js
     home = client.get("/").get_data(as_text=True)
     assert 'class="hero-copy"' in home
+
+
+def test_external_links_open_new_tab(client):
+    for path in ("/", "/about/", "/services/", "/contact/"):
+        html = get(client, path)
+        for tag in re.findall(r'<a href="https?://[^>]+>', html):
+            assert 'target="_blank"' in tag, (path, tag)
+            assert 'rel="noopener noreferrer"' in tag, (path, tag)
