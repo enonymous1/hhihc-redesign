@@ -100,7 +100,11 @@ a:hover { text-decoration-thickness: 0.14em; }
 }
 .demo-banner a { color: inherit; font-weight: 600; }
 
-.site-header { border-bottom: 1px solid var(--border); }
+.site-header {
+  border-bottom: 1px solid var(--border); background: var(--bg);
+  position: sticky; top: 0; z-index: 50;
+  box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.18);
+}
 .header-row {
   display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem;
   align-items: center; justify-content: space-between;
@@ -316,3 +320,14 @@ figure figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem;
 .resource-cards .card { padding: 0.9rem 1.1rem; }
 .resource-cards h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
 .resource-cards p { margin: 0; color: var(--muted); }
+
+/* Themed scrollbar (standard + WebKit), follows light/dark variables. */
+html { scrollbar-color: var(--muted) var(--surface); scrollbar-width: thin; }
+::-webkit-scrollbar { width: 0.7rem; height: 0.7rem; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb {
+  background: var(--muted); border-radius: 0.5rem;
+  border: 0.15rem solid var(--surface);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+@media print { .site-header { position: static; box-shadow: none; } }
