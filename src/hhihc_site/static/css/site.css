@@ -311,3 +311,8 @@ figure figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem;
   margin: 0; padding-left: 1rem;
   border-left: 0.2rem solid var(--brand-blue);
 }
+
+.resource-cards { display: grid; gap: 0.8rem; margin-top: 1.2rem; }
+.resource-cards .card { padding: 0.9rem 1.1rem; }
+.resource-cards h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.resource-cards p { margin: 0; color: var(--muted); }
