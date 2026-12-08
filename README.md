@@ -25,7 +25,7 @@ database, no login, no forms, no analytics, no cookies.
 - **Honest services:** one active service described accurately; the
   three coming-soon services labelled as such, with no loop-back links
   and no licensing claim.
-- **Interactive Phase 0 checklist** at `/phase-0/`: 45 discovery items
+- **Interactive Phase 0 checklist** at `/phase-0/`: 49 discovery items
   in 7 groups, checkbox + status + notes per item, progress,
   localStorage persistence, copy/download/print export, reset. No data
   leaves the browser.

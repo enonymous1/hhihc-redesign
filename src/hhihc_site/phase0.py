@@ -27,6 +27,16 @@ GROUPS = [
                 "(A GA4 tag is present on the current site.)",
             ),
             ("gbp", "Is there a Google Business Profile, and who controls it?"),
+            (
+                "workspace-plan",
+                "Google Workspace plan/pricing right-sized? Email naming "
+                "convention for staff (e.g. first initial + last name)?",
+            ),
+            (
+                "google-voice",
+                "Is (540) 212-4125 a Google Voice number? Voicemail setup, "
+                "multiple inboxes, emergency line?",
+            ),
         ],
     },
     {
@@ -113,6 +123,7 @@ GROUPS = [
             ("timekeeping", "Timekeeping / EVV: what system, and is it mandated?"),
             ("mileage", "Mileage tracking: what system?"),
             ("training-records", "Training and credential records: where do they live?"),
+            ("classroom", "Google Classroom: in use for training? Fits all needs?"),
             (
                 "client-docs",
                 "Client documentation: what system? (Never moves into a custom tool "
@@ -176,6 +187,16 @@ GROUPS = [
                 "DNS change limited to web records only, email/MX untouched: agreed and scheduled?",
             ),
             ("redirect-verify", "301 redirect map verified live for every old .php URL?"),
+            (
+                "seo-targets",
+                "SEO targets agreed: services + hiring searches, "
+                "Fredericksburg/Culpeper areas and ZIPs (22401, 22701)?",
+            ),
+            (
+                "collateral",
+                "Pamphlet/business-card distribution: where referrals "
+                "actually come from, physical mail-out option?",
+            ),
             (
                 "accessibility-statement",
                 "Publish an accessibility statement with a contact for "

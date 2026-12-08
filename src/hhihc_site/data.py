@@ -73,7 +73,9 @@ PHILOSOPHY = [
     "their own life. Some of us need support to exercise that power and we "
     "deserve to be heard and supported.",
     "Individuals under our care are treated with respect, and kindness, and "
-    "have their needs met to the best of our ability.",
+    "have their needs met to the best of our ability. Some of us are able "
+    "and willing; some are unable but willing; but even those who are "
+    "unable and unwilling are deserving of respect and patience.",
     "High Hopes In-Home Care, LLC recognizes the importance of family and "
     "system involvement. We respect and support all at the table.",
 ]
