@@ -226,3 +226,8 @@ address { font-style: normal; }
   body { background: #fff; color: #000; }
   .checklist-item { break-inside: avoid; }
 }
+
+.hero-photo { margin: 1.5rem 0 0; }
+.hero-photo img, .side-photo img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+.side-photo { margin: 1rem 0; max-width: 26rem; }
+figure figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem; }
