@@ -13,12 +13,17 @@ lives at home and in their communities.</p>
     <div><dt>Hours</dt><dd>{{ job.hours }}</dd></div>
     <div><dt>Location</dt><dd>{{ job.location }}</dd></div>
   </dl>
-  <h3>Duties</h3>
+  <div class="job-detail-grid">
+  <div><h3>Duties</h3>
   <ul>{% for item in job.duties %}<li>{{ item }}</li>{% endfor %}</ul>
-  <h3>Requirements</h3>
+  </div>
+  <div><h3>Requirements</h3>
   <ul>{% for item in job.requirements %}<li>{{ item }}</li>{% endfor %}</ul>
-  <h3>Benefits</h3>
+  </div>
+  <div><h3>Benefits</h3>
   <ul>{% for item in job.benefits %}<li>{{ item }}</li>{% endfor %}</ul>
+  </div>
+  </div>
   <p><a class="btn btn-primary" href="mailto:{{ site.careers_email }}?subject=Application%3A%20{{ job.title | urlencode }}">Apply by email</a></p>
   <p class="muted">Demo note: confirm this posting is still open, and the
   pay and hours current, in Phase 0 before launch. Postings are data-driven:

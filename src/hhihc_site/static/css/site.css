@@ -344,3 +344,42 @@ html { scrollbar-color: var(--muted) var(--surface); scrollbar-width: thin; }
   color: var(--brand-blue); border: 1px solid var(--brand-blue);
   border-radius: 999px; padding: 0.12rem 0.6rem;
 }
+
+.chip-list {
+  list-style: none; padding: 0; margin: 0.8rem 0 0;
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+}
+.chip-list li {
+  border: 1px solid var(--border); background: var(--surface);
+  border-radius: 999px; padding: 0.3rem 0.85rem;
+}
+.checklist-static { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
+.checklist-static li { padding-left: 1.9rem; position: relative; }
+.checklist-static li::before {
+  content: "✓"; position: absolute; left: 0; top: 0;
+  width: 1.3rem; height: 1.3rem; border-radius: 50%;
+  background: var(--accent); color: var(--bg);
+  font-weight: 700; font-size: 0.85rem;
+  display: grid; place-items: center;
+}
+.steps { list-style: none; padding: 0; counter-reset: step; display: grid; gap: 0.8rem; }
+.steps > li {
+  counter-increment: step; position: relative;
+  padding: 0.9rem 1.1rem 0.9rem 3.6rem; margin: 0;
+  border: 1px solid var(--border); border-radius: 0.75rem;
+  background: var(--surface);
+}
+.steps > li::before {
+  content: counter(step); position: absolute; left: 1rem; top: 0.9rem;
+  width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: var(--brand-blue); color: var(--bg);
+  font-weight: 700; display: grid; place-items: center;
+}
+.steps h3 { margin-top: 0; }
+.steps p { margin-bottom: 0; }
+.job-detail-grid {
+  display: grid; gap: 1rem; margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+.job-detail-grid h3 { margin-top: 0; }
+.job-detail-grid ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }

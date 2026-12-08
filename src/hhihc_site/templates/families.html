@@ -4,16 +4,19 @@
 <p class="lede">Support at home, built around the person's own goals,
 preferences, and community.</p>
 <h2>What supportive in-home services are</h2>
-<p>{{ service.summary }} Support can include daily living skills, personal
-care, homemaking, community involvement, budgeting, healthy meals,
-shopping, medication education, social engagement, and coordination of
-transportation to meaningful places.</p>
+<p>{{ service.summary }} Support can include:</p>
+<ul class="chip-list">
+  <li>Daily living skills</li><li>Personal care</li><li>Homemaking</li>
+  <li>Community involvement</li><li>Budgeting</li><li>Healthy meals</li>
+  <li>Shopping</li><li>Medication education</li>
+  <li>Social engagement</li><li>Transportation coordination</li>
+</ul>
 <h2>Who it is for</h2>
-<ul>
+<ul class="checklist-static">
   {% for item in service.eligibility %}<li>{{ item }}</li>{% endfor %}
 </ul>
 <h2>How to start</h2>
-<ol>
+<ol class="steps">
   <li>Talk with your DD support coordinator about whether FIS or CL in-home support fits.</li>
   <li>Your coordinator can refer to High Hopes; you are welcome to call us first with questions.</li>
   <li>Call or text <a href="{{ site.phone_href }}">{{ site.phone_display }}</a>
