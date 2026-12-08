@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Theme picker is now a single icon button (sun/moon/half-circle)
+  opening a dropdown menu, matching the jpl-dev pattern; checkmark on
+  the active mode, Auto default, stored mode unchanged.
+- Header uses the logo/favicon as used on the live site (replace with
+  the client's brand file in Phase 0). Live-site photos are not reused:
+  they look like vendor-selected stock with unknown licensing/consent;
+  see the local-only audit note for the image-by-image inventory.
+
 ## 0.1.0 — 2026-12-07
 
 - Initial Phase 1 front-of-house redesign concept demo: Flask + Jinja2

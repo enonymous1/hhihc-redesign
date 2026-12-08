@@ -57,9 +57,21 @@ def test_titles_unique_and_described(client):
 
 def test_theme_picker_present_auto_default(client):
     html = get(client, "/")
+    # Single icon button + dropdown menu of menuitemradio options.
+    assert 'id="theme-button"' in html
+    assert 'aria-haspopup="menu"' in html
+    assert 'aria-label="Theme: Auto. Change theme"' in html
     for mode in ("light", "dark", "auto"):
         assert f'data-theme-option="{mode}"' in html
-    assert 'data-theme-option="auto" aria-pressed="true"' in html
+    assert 'role="menuitemradio" aria-checked="true" data-theme-option="auto"' in html
+    assert html.count('role="menuitemradio"') == 3
+
+
+def test_brand_logo_from_live_site(client):
+    html = get(client, "/")
+    assert "static/img/logo.png" in html
+    assert client.get("/static/img/logo.png").status_code == 200
+    assert client.get("/static/img/favicon.png").status_code == 200
 
 
 def test_coming_soon_honest_no_loopback(client):
